@@ -241,8 +241,6 @@ func TestIsOrderedNil(t *testing.T) {
 
 	for _, currCase := range assertions {
 		t.Run(currCase.name, func(t *testing.T) {
-			t.Parallel()
-
 			out := &outputT{buf: bytes.NewBuffer(nil)}
 			False(t, currCase.assertion(out, nil))
 			Contains(t, out.buf.String(), "object <nil> is not an ordered collection")
