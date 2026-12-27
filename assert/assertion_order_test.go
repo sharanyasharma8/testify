@@ -224,3 +224,30 @@ func TestOrderingMsgAndArgsForwarding(t *testing.T) {
 		Contains(t, out.buf.String(), expectedOutput)
 	}
 }
+
+
+func TestIsOrderedNil(t *testing.T) {
+	t.Parallel()
+
+	assertions := []struct {
+		name      string
+		assertion func(TestingT, interface{}, ...interface{}) bool
+	}{
+		{name: "IsIncreasing", assertion: IsIncreasing},
+		{name: "IsNonIncreasing", assertion: IsNonIncreasing},
+		{name: "IsDecreasing", assertion: IsDecreasing},
+		{name: "IsNonDecreasing", assertion: IsNonDecreasing},
+	}
+
+	for _, currCase := range assertions {
+		t.Run(currCase.name, func(t *testing.T) {
+			t.Parallel()
+
+			out := &outputT{buf: bytes.NewBuffer(nil)}
+			False(t, currCase.assertion(out, nil))
+			Contains(t, out.buf.String(), "object <nil> is not an ordered collection")
+		})
+	}
+
+	True(t, IsIncreasing(t, []int(nil)))
+}
